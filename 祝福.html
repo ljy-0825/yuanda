@@ -1,0 +1,628 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+ <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026元旦祝福 - 传递温暖</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background: 
+                linear-gradient(rgba(47, 25, 80, 0.85), rgba(47, 25, 80, 0.9)),
+                url('https://images.unsplash.com/photo-1482517967863-00e15c9b44be?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat fixed;
+            color: white;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* 2026装饰背景 */
+        .decoration-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            z-index: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, #ff0080 2px, transparent 2px),
+                radial-gradient(circle at 80% 70%, #00d4ff 2px, transparent 2px),
+                radial-gradient(circle at 40% 80%, #ffd700 2px, transparent 2px);
+            background-size: 100px 100px;
+            animation: floatBg 20s infinite linear;
+        }
+        
+        @keyframes floatBg {
+            0% { background-position: 0 0, 0 0, 0 0; }
+            100% { background-position: 100px 100px, -100px -100px, 50px -50px; }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* 导航栏 */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 0, 128, 0.3);
+            margin-bottom: 40px;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff0080, #ff8a00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 10px 20px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 128, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .nav-link:hover::before {
+            left: 100%;
+        }
+        
+        .nav-link:hover {
+            background: rgba(255, 0, 128, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        .nav-link.active {
+            background: linear-gradient(45deg, #ff0080, #ff8a00);
+            box-shadow: 0 5px 15px rgba(255, 0, 128, 0.3);
+        }
+        
+        /* 祝福页面样式 */
+        .page-title {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .page-title h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(45deg, #ff0080, #ff8a00, #ff0080);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientFlow 3s linear infinite;
+            margin-bottom: 20px;
+        }
+        
+        .page-title p {
+            font-size: 1.2rem;
+            color: #ffb3d9;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* 祝福卡片网格 */
+        .wishes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .wish-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 0, 128, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            animation: cardAppear 0.6s ease forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        @keyframes cardAppear {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .wish-card:nth-child(1) { animation-delay: 0.1s; }
+        .wish-card:nth-child(2) { animation-delay: 0.2s; }
+        .wish-card:nth-child(3) { animation-delay: 0.3s; }
+        .wish-card:nth-child(4) { animation-delay: 0.4s; }
+        .wish-card:nth-child(5) { animation-delay: 0.5s; }
+        .wish-card:nth-child(6) { animation-delay: 0.6s; }
+        
+        .wish-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(255, 0, 128, 0.2);
+            border-color: rgba(255, 0, 128, 0.5);
+        }
+        
+        .wish-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff0080, #ff8a00);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        
+        .wish-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .wish-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #ff8a00;
+        }
+        
+        .wish-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #e6ccff;
+            font-style: italic;
+        }
+        
+        .wish-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffb3d9;
+            font-weight: bold;
+        }
+        
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff0080, #ff8a00);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* 发送祝福区域 */
+        .send-wish-section {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 50px;
+            margin: 60px 0;
+            border: 2px dashed rgba(255, 0, 128, 0.3);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .send-wish-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 0, 128, 0.05), transparent);
+            animation: rotateBg 10s linear infinite;
+        }
+        
+        @keyframes rotateBg {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .send-wish-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .send-wish-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ff0080, #ff8a00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .wish-input {
+            width: 100%;
+            max-width: 600px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 0, 128, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            color: white;
+            font-size: 1.1rem;
+            margin: 20px auto;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+        
+        .wish-input:focus {
+            outline: none;
+            border-color: #ff0080;
+            box-shadow: 0 0 20px rgba(255, 0, 128, 0.2);
+        }
+        
+        .wish-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* 按钮样式 */
+        .btn {
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            cursor: pointer;
+            margin: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #ff0080, #ff8a00);
+            color: white;
+            box-shadow: 0 10px 20px rgba(255, 0, 128, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 0, 128, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: #ff8a00;
+            border: 2px solid #ff8a00;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 138, 0, 0.1);
+            transform: translateY(-5px);
+        }
+        
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 0, 128, 0.2);
+            color: #ffb3d9;
+        }
+        
+        .heart-beat {
+            color: #ff0080;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .page-title h1 { font-size: 2.5rem; }
+            .nav-links { flex-direction: column; gap: 10px; }
+            .navbar { flex-direction: column; gap: 20px; }
+            .wishes-grid { grid-template-columns: 1fr; }
+            .send-wish-section { padding: 30px 20px; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="decoration-bg"></div>
+    
+    <div class="container">
+        <!-- 导航栏 -->
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-heart"></i>
+                <span>2026祝福</span>
+            </div>
+            <div class="nav-links">
+                <a href='首页.html' class="nav-link">首页</a>
+                <a href="祝福.html" class="nav-link active">元旦祝福</a>
+                <a href="倒计时.html" class="nav-link">倒计时</a>
+            </div>
+        </nav>
+        
+        <!-- 页面标题 -->
+        <div class="page-title">
+            <h1>2026元旦祝福墙</h1>
+            <p>在这里留下您对2026年的美好祝愿，让温暖和希望传递给每一个人</p>
+        </div>
+        
+        <!-- 祝福卡片网格 -->
+        <div class="wishes-grid">
+            <div class="wish-card">
+                <div class="wish-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="wish-text">愿2026年的每一天都充满阳光和欢笑，愿你的梦想如星辰般璀璨，愿你的生活如诗如画。</p>
+              <div class="wish-author">
+                <div class="author-avatar">
+                        <i class="fas fa-user"></i>
+                  </div>
+                <p>ljy</p>
+              </div>
+            </div>
+            
+            <div class="wish-card">
+                <div class="wish-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <p class="wish-text">2026年将是科技腾飞的一年，愿你在创新的浪潮中乘风破浪，实现所有的职业梦想！</p>
+              <div class="wish-author">
+                <div class="author-avatar">
+                        <i class="fas fa-user-astronaut"></i>
+                  </div>
+                    <p>ljy</p>
+                </div>
+            </div>
+            
+            <div class="wish-card">
+                <div class="wish-icon">
+                    <i class="fas fa-hand-holding-heart"></i>
+                </div>
+                <p class="wish-text">新的一年，愿健康常伴左右，愿平安永远相随，愿爱与温暖充满你生活的每一个角落。</p>
+              <div class="wish-author">
+                <div class="author-avatar">
+                        <i class="fas fa-heart"></i>
+                  </div>
+                    <p>ljy</p>
+                </div>
+            </div>
+            
+            <div class="wish-card">
+                <div class="wish-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <p class="wish-text">致所有学子：愿2026年的你学业有成，金榜题名，在知识的海洋中遨游，收获满满的智慧果实。</p>
+              <div class="wish-author">
+                <div class="author-avatar">
+                        <i class="fas fa-book"></i>
+                  </div>
+                <p>ljy</p>
+              </div>
+            </div>
+            
+            <div class="wish-card">
+                <div class="wish-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <p class="wish-text">事业蒸蒸日上，工作顺心如意。愿2026年的你在职场中大展宏图，创造属于自己的辉煌！</p>
+              <div class="wish-author">
+                <div class="author-avatar">
+                        <i class="fas fa-chart-line"></i>
+                  </div>
+                    <p>ljy</p>
+                </div>
+            </div>
+            
+            <div class="wish-card">
+                <div class="wish-icon">
+                    <i class="fas fa-globe-americas"></i>
+                </div>
+                <p class="wish-text">愿2026年的世界更加和平美好，愿各国人民友谊长存，共同建设人类命运共同体。</p>
+              <div class="wish-author">
+                <div class="author-avatar">
+                        <i class="fas fa-dove"></i>
+                  </div>
+                <p>ljy                                                                                                                                                                             </p>
+              </div>
+            </div>
+        </div>
+        
+        <!-- 发送祝福区域 -->
+        <div class="send-wish-section">
+            <div class="send-wish-content">
+                <h2><i class="fas fa-paper-plane"></i> 发送您的祝福</h2>
+                <p>写下您对2026年的美好祝愿，让这份祝福传递给全世界</p>
+                
+                <textarea class="wish-input" placeholder="泡泡请您在这里写下您的新年祝福吧..."></textarea>
+                
+                <div>
+                    <button class="btn btn-primary" onclick="sendWish()">
+                        <i class="fas fa-paper-plane"></i> 发送祝福
+                    </button>
+                    <button class="btn btn-secondary" onclick="shareWish()">
+                        <i class="fas fa-share-alt"></i> 分享祝福
+                    </button>
+                </div>
+                
+                <p style="margin-top: 20px; color: #ffb3d9;">
+                    <i class="fas fa-info-circle"></i> 您的祝福将被展示在祝福墙上，让更多人感受到温暖
+                </p>
+            </div>
+        </div>
+        
+        <!-- 页脚 -->
+        <footer>
+            <p>© 2025-2026 元旦祝福墙 | 愿每一份祝福都能温暖人心</p>
+            <p>已收到 <span class="heart-beat">1286</span> 份新年祝福</p>
+        </footer>
+    </div>
+    
+    <script>
+        // 发送祝福函数
+        function sendWish() {
+            const textarea = document.querySelector('.wish-input');
+            const wishText = textarea.value.trim();
+            
+            if (wishText === '') {
+                alert('请输入您的祝福语！');
+                return;
+            }
+            
+            if (wishText.length < 10) {
+                alert('祝福语至少需要10个字哦！');
+                return;
+            }
+            
+            // 模拟发送效果
+            const sendBtn = document.querySelector('.btn-primary');
+            const originalText = sendBtn.innerHTML;
+            sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 发送中...';
+            sendBtn.disabled = true;
+            
+            // 模拟网络请求
+            setTimeout(() => {
+                // 创建新的祝福卡片
+                const wishesGrid = document.querySelector('.wishes-grid');
+                const newCard = document.createElement('div');
+                newCard.className = 'wish-card';
+                newCard.style.animation = 'cardAppear 0.6s ease forwards';
+                newCard.style.opacity = '0';
+                newCard.style.transform = 'translateY(20px)';
+                
+                newCard.innerHTML = `
+                    <div class="wish-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <p class="wish-text">${wishText}</p>
+                    <div class="wish-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <span>新的祝福者</span>
+                    </div>
+                `;
+                
+                // 插入到网格中
+                wishesGrid.insertBefore(newCard, wishesGrid.firstChild);
+                
+                // 清空输入框
+                textarea.value = '';
+                
+                // 恢复按钮状态
+                sendBtn.innerHTML = originalText;
+                sendBtn.disabled = false;
+                
+                // 显示成功消息
+                alert('祝福发送成功！您的祝福已添加到祝福墙。');
+                
+                // 更新祝福数量
+                const heartBeat = document.querySelector('.heart-beat');
+                let count = parseInt(heartBeat.textContent);
+                heartBeat.textContent = count + 1;
+                
+                // 添加卡片动画
+                setTimeout(() => {
+                    newCard.style.opacity = '1';
+                    newCard.style.transform = 'translateY(0)';
+                }, 100);
+                
+            }, 1500);
+        }
+        
+        // 分享祝福函数
+        function shareWish() {
+            const textarea = document.querySelector('.wish-input');
+            const wishText = textarea.value.trim();
+            
+            if (wishText === '') {
+                alert('请先输入祝福语再分享！');
+                return;
+            }
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: '我的2026年元旦祝福',
+                    text: wishText,
+                    url: window.location.href
+                })
+                .then(() => console.log('分享成功'))
+                .catch(error => console.log('分享失败', error));
+            } else {
+                // 备用分享方式
+                const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(wishText + ' #2026元旦快乐')}`;
+                window.open(shareUrl, '_blank');
+            }
+        }
+        
+        // 页面加载效果
+        window.onload = function() {
+            // 为祝福卡片添加点击效果
+            const wishCards = document.querySelectorAll('.wish-card');
+            wishCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                });
+            });
+            
+            // 输入框聚焦效果
+            const wishInput = document.querySelector('.wish-input');
+            wishInput.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+            });
+            
+            wishInput.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        };
+    </script>
+</body>
+</html>

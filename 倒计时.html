@@ -1,0 +1,693 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+ <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026元旦倒计时 - 迎接新年</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background: 
+                linear-gradient(rgba(0, 40, 85, 0.9), rgba(0, 20, 40, 0.95)),
+                url('https://images.unsplash.com/photo-1465101162941-4372cd9f56df?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat fixed;
+            color: white;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* 星空背景效果 */
+        .stars-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite alternate;
+        }
+        
+        @keyframes twinkle {
+            0% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+        
+        /* 流星效果 */
+        .meteor {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: linear-gradient(90deg, #00d4ff, transparent);
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px #00d4ff;
+            animation: meteorFall 3s linear infinite;
+        }
+        
+        @keyframes meteorFall {
+            0% {
+                transform: translateX(-100px) translateY(-100px) rotate(45deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(100vw) translateY(100vh) rotate(45deg);
+                opacity: 0;
+            }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* 导航栏 */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+            margin-bottom: 40px;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00d4ff, #0099ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 10px 20px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .nav-link:hover::before {
+            left: 100%;
+        }
+        
+        .nav-link:hover {
+            background: rgba(0, 212, 255, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        .nav-link.active {
+            background: linear-gradient(45deg, #00d4ff, #0099ff);
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.3);
+        }
+        
+        /* 倒计时主区域 */
+        .countdown-main {
+            text-align: center;
+            padding: 40px 0;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .countdown-title {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #00d4ff, #0099ff, #00d4ff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientFlow 3s linear infinite;
+        }
+        
+        @keyframes gradientFlow {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+        
+        .target-date {
+            font-size: 1.5rem;
+            color: #a3e4ff;
+            margin-bottom: 50px;
+        }
+        
+        .target-date span {
+            color: #00d4ff;
+            font-weight: bold;
+            font-size: 2rem;
+        }
+        
+        /* 倒计时显示 */
+        .countdown-display {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 60px 0;
+        }
+        
+        .countdown-unit {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            padding: 40px 30px;
+            min-width: 180px;
+            border: 2px solid rgba(0, 212, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .countdown-unit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+        
+        .countdown-unit:hover::before {
+            transform: translateX(100%);
+        }
+        
+        .countdown-unit:hover {
+            transform: translateY(-15px) scale(1.05);
+            border-color: rgba(0, 212, 255, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+        
+        .countdown-value {
+            font-size: 5rem;
+            font-weight: bold;
+            color: #00d4ff;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.7);
+            font-family: 'Courier New', monospace;
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+        
+        .countdown-label {
+            font-size: 1.3rem;
+            color: #a3e4ff;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        /* 进度条 */
+        .progress-section {
+            max-width: 800px;
+            margin: 60px auto;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        
+        .progress-title {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: #00d4ff;
+        }
+        
+        .progress-bar {
+            height: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00d4ff, #0099ff);
+            border-radius: 15px;
+            width: 0%;
+            transition: width 1s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: progressShine 3s infinite;
+        }
+        
+        @keyframes progressShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.1rem;
+            color: #a3e4ff;
+        }
+        
+        /* 新年信息 */
+        .new-year-info {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 25px;
+            padding: 50px;
+            margin: 60px 0;
+            border-left: 5px solid #00d4ff;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .new-year-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(0, 212, 255, 0.05), transparent);
+            animation: rotateBg 10s linear infinite;
+        }
+        
+        .new-year-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .new-year-info h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #00d4ff;
+        }
+        
+        .new-year-info p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #cce7ff;
+        }
+        
+        /* 庆祝按钮 */
+        .celebrate-section {
+            text-align: center;
+            margin: 60px 0;
+        }
+        
+        .celebrate-btn {
+            padding: 18px 50px;
+            background: linear-gradient(45deg, #00d4ff, #0099ff);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 15px 30px rgba(0, 212, 255, 0.3);
+        }
+        
+        .celebrate-btn:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 25px 50px rgba(0, 212, 255, 0.4);
+        }
+        
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+            color: #a3e4ff;
+        }
+        
+        .next-year {
+            color: #00d4ff;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .countdown-title { font-size: 2.5rem; }
+            .nav-links { flex-direction: column; gap: 10px; }
+            .navbar { flex-direction: column; gap: 20px; }
+            .countdown-unit { min-width: 140px; padding: 30px 20px; }
+            .countdown-value { font-size: 3.5rem; }
+            .new-year-info { padding: 30px 20px; }
+        }
+    a:link {
+	color: #FFF;
+	text-decoration: none;
+}
+    a:visited {
+	color: #FFF;
+	text-decoration: none;
+}
+    a:hover {
+	text-decoration: none;
+}
+a:active {
+	text-decoration: none;
+}
+    </style>
+</head>
+
+<body>
+ <div class="stars-bg" id="starsBg"></div>
+    
+    <div class="container">
+        <!-- 导航栏 -->
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-clock"></i>
+                <span>倒计时</span>
+            </div>
+            <div class="nav-links">
+                <a href="首页.html" class="nav-link">首页</a>
+                <a href="祝福.html" class="nav-link">元旦祝福</a>
+                <a href="倒计时.html" class="nav-link active">倒计时</a>
+            </div>
+        </nav>
+        
+        <!-- 倒计时主区域 -->
+        <main class="countdown-main">
+            <h1 class="countdown-title">2026年元旦倒计时</h1>
+            <p class="target-date">
+                距离 <span>2026年1月1日 00:00:00</span> 还有
+            </p>
+            
+            <!-- 倒计时显示 -->
+            <div class="countdown-display">
+                <div class="countdown-unit">
+                    <div class="countdown-value" id="days">00</div>
+                    <div class="countdown-label">天</div>
+                </div>
+                
+                <div class="countdown-unit">
+                    <div class="countdown-value" id="hours">00</div>
+                    <div class="countdown-label">小时</div>
+                </div>
+                
+                <div class="countdown-unit">
+                    <div class="countdown-value" id="minutes">00</div>
+                    <div class="countdown-label">分钟</div>
+                </div>
+                
+                <div class="countdown-unit">
+                    <div class="countdown-value" id="seconds">00</div>
+                    <div class="countdown-label">秒</div>
+                </div>
+            </div>
+            
+            <!-- 进度条 -->
+            <div class="progress-section">
+                <h2 class="progress-title">2026年进度</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="yearProgress"></div>
+                </div>
+                <div class="progress-text">
+                    <span>现在</span>
+                    <span id="progressPercentage">0%</span>
+                    <span>2026年</span>
+                </div>
+            </div>
+            
+            <!-- 新年信息 -->
+            <div class="new-year-info">
+                <div class="new-year-content">
+                    <h2><i class="fas fa-info-circle"></i> 泡泡2025的回忆录</h2>
+                    
+                    <p><i class="fas fa-rocket"></i> 遇见了喜欢的人。</p>
+                    <p><i class="fas fa-globe-americas"></i> 
+ 见到了人生的风景。                    
+                  </p>
+                    <p><a href="泡泡相册.html"><i class="fas fa-leaf"></i> 泡泡2025相册。(可以点击)</p></a>
+                    <p><i class="fas fa-calendar-star"></i> 2026年元旦将是开启新时代的重要时刻，让我们一起期待和迎接！</p>
+                </div>
+            </div>
+            
+            <!-- 庆祝按钮 -->
+            <div class="celebrate-section">
+                <button class="celebrate-btn" onclick="celebrateNewYear()">
+                    <i class="fas fa-party-horn"></i> 模拟庆祝2026
+                </button>
+            </div>
+        </main>
+        
+        <!-- 页脚 -->
+        <footer>
+            <p>© 2025-2026 元旦倒计时 | 实时更新，精确到毫秒</p>
+            <div class="next-year" id="nextYearMessage">正在计算...</div>
+            <p>准备好迎接2026年的到来了吗？</p>
+          <p>泡泡祝你2026年越来越好</p>
+        </footer>
+    </div>
+    
+    <script>
+        // 创建星空背景
+        function createStars() {
+            const starsBg = document.getElementById('starsBg');
+            const starCount = 200;
+            const meteorCount = 5;
+            
+            // 创建星星
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // 随机位置
+                star.style.left = `${Math.random() * 100}vw`;
+                star.style.top = `${Math.random() * 100}vh`;
+                
+                // 随机大小
+                const size = Math.random() * 3 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                // 随机透明度
+                star.style.opacity = Math.random() * 0.8 + 0.2;
+                
+                // 随机动画延迟和时长
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                star.style.animationDuration = `${Math.random() * 2 + 1}s`;
+                
+                starsBg.appendChild(star);
+            }
+            
+            // 创建流星
+            for (let i = 0; i < meteorCount; i++) {
+                const meteor = document.createElement('div');
+                meteor.classList.add('meteor');
+                
+                // 随机位置
+                meteor.style.left = `${Math.random() * 100}vw`;
+                meteor.style.top = `${Math.random() * 100}vh`;
+                
+                // 随机大小
+                const length = Math.random() * 150 + 50;
+                meteor.style.width = `${length}px`;
+                
+                // 随机动画延迟
+                meteor.style.animationDelay = `${Math.random() * 10}s`;
+                
+                starsBg.appendChild(meteor);
+            }
+        }
+        
+        // 倒计时计算
+        function updateCountdown() {
+            const targetDate = new Date('2026-01-01T00:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+            
+            // 如果已经到了2026年
+            if (distance < 0) {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                document.getElementById('nextYearMessage').textContent = '🎉 2026年已经到来！新年快乐！';
+                return;
+            }
+            
+            // 计算时间
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            // 更新显示
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            
+            // 更新进度条
+            updateProgressBar(now, targetDate);
+            
+            // 更新下一年的消息
+            updateNextYearMessage(days);
+        }
+        
+        // 更新进度条
+        function updateProgressBar(now, targetDate) {
+            const yearStart = new Date('2025-01-01T00:00:00').getTime();
+            const yearEnd = new Date('2026-01-01T00:00:00').getTime();
+            const totalYearDuration = yearEnd - yearStart;
+            const elapsed = now - yearStart;
+            const percentage = Math.min((elapsed / totalYearDuration) * 100, 100);
+            
+            document.getElementById('yearProgress').style.width = `${percentage}%`;
+            document.getElementById('progressPercentage').textContent = `${percentage.toFixed(2)}%`;
+        }
+        
+        // 更新下一年的消息
+        function updateNextYearMessage(days) {
+            const messages = [
+                "🎯 目标近在眼前，坚持就是胜利！",
+                "🌟 每一天都让我们离2026更近一步",
+                "🚀 准备好迎接新时代的到来了吗？",
+                "💫 2026年将带来无限可能",
+                "🎊 新年的钟声即将敲响",
+                "✨ 每一天都值得期待和珍惜",
+                "🌅 黎明前的黑暗，新年就在前方"
+            ];
+            
+            let message;
+            if (days > 30) {
+                message = messages[Math.floor(Math.random() * messages.length)];
+            } else if (days > 7) {
+                message = "📅 不到一个月了，准备好迎接新年！";
+            } else if (days > 1) {
+                message = "🎉 倒计时最后几天，激动人心的时刻即将到来！";
+            } else if (days === 1) {
+                message = "🎇 明天就是2026年！今晚记得守岁哦！";
+            } else {
+                message = "🎊 2026年已经到来！新年快乐！";
+            }
+            
+            document.getElementById('nextYearMessage').textContent = message;
+        }
+        
+        // 庆祝函数
+        function celebrateNewYear() {
+            const btn = document.querySelector('.celebrate-btn');
+            const originalText = btn.innerHTML;
+            
+            // 改变按钮状态
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 庆祝中...';
+            btn.disabled = true;
+            
+            // 添加庆祝效果
+            const countdownUnits = document.querySelectorAll('.countdown-unit');
+            countdownUnits.forEach(unit => {
+                unit.style.animation = 'none';
+                setTimeout(() => {
+                    unit.style.animation = '';
+                }, 10);
+                
+                // 添加闪烁效果
+                unit.style.boxShadow = '0 0 30px rgba(0, 212, 255, 0.8)';
+                setTimeout(() => {
+                    unit.style.boxShadow = '';
+                }, 1000);
+            });
+            
+            // 显示庆祝消息
+            const messages = [
+                "🎉 2026年新年快乐！",
+                "✨ 愿新的一年充满喜悦！",
+                "🌟 2026，我们来啦！",
+                "🎊 新年新气象，万事如意！"
+            ];
+            
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            alert(randomMessage);
+            
+            // 恢复按钮状态
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }, 2000);
+        }
+        
+        // 页面加载完成后执行
+        window.onload = function() {
+            createStars();
+            updateCountdown(); // 立即更新一次
+            
+            // 每秒更新一次倒计时
+            setInterval(updateCountdown, 1000);
+            
+            // 为倒计时单元添加交互效果
+            const countdownUnits = document.querySelectorAll('.countdown-unit');
+            countdownUnits.forEach(unit => {
+                unit.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-15px) scale(1.05)';
+                });
+                
+                unit.addEventListener('mouseleave', function() {
+                    if (!this.classList.contains('hover')) {
+                        this.style.transform = 'translateY(0) scale(1)';
+                    }
+                });
+            });
+        };
+    </script>
+</body>
+</html>
